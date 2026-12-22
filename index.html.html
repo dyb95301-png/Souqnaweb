@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Amiri&display=swap" rel="stylesheet">
+<title>سوقنا | Our Market</title>
+<style>
+:root{--bg:#000;--fg:#fff;--gold:#ffd83d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#sky{z-index:-1}
+#intro{position:fixed;inset:0;background:var(--bg);z-index:30}
+#next{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);display:none;z-index:2}
+header,main{max-width:1400px;margin:auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button,.btn{background:#fff;color:#000;border:0;border-radius:14px;padding:10px 20px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;animation:breathe 3s ease-in-out infinite}
+button:hover,.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 18px #fff9}
+button:active{transform:scale(.95)}
+@keyframes breathe{50%{box-shadow:0 0 12px #fff6}}
+nav{display:flex;gap:10px;justify-content:center;margin:8px 0 18px}
+nav button{font-size:19px;padding:13px 40px;background:#000;color:#fff;border:2px solid #fff}
+nav button.on{background:#fff;color:#000}
+.bar{display:flex;gap:10px;margin-bottom:14px}
+input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #666;border-radius:10px;padding:10px;font:inherit}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:1px solid #333;border-radius:12px;overflow:hidden;cursor:pointer;background:#000c;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#fff}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:42px;background:#151515}
+.card div:last-child{padding:8px}
+.price{color:var(--gold);font-weight:700}
+dialog{margin:auto;width:min(560px,94vw);max-height:90vh;background:#000;color:#fff;border:1px solid #fff;border-radius:18px;padding:18px}
+dialog::backdrop{background:#000c}
+dialog img{width:100%;max-height:300px;object-fit:contain}
+form,#adm{display:grid;gap:10px;margin-top:10px}
+.specs{white-space:pre-wrap;border:1px solid #444;border-radius:12px;padding:12px;min-height:90px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #333;padding:6px 0}
+header{max-width:none;background:#161616ee;border-bottom:1px solid #333;padding:14px 5%;position:sticky;top:0;z-index:5}
+h1{font:400 26px "Playfair Display",Amiri,Georgia,serif}
+nav{margin:0;gap:22px;flex-wrap:wrap}
+nav button{background:none;color:#fff;border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 2px;font-size:16px;animation:none}
+nav button.on{background:none;color:#fff;border-color:#b0935f}
+.ic{display:flex;gap:6px;align-items:center}
+.ic button{background:none;color:#fff;padding:7px;animation:none;position:relative;font-size:14px}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;display:block}
+#count{position:absolute;top:-2px;inset-inline-end:-2px;background:#b0935f;border-radius:9px;font-size:11px;min-width:17px;line-height:17px}
+main{padding:28px 5%}
+.bar{justify-content:space-between}
+#q{max-width:420px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:#232323;padding:12px;border:1px solid #303030;display:flex;flex-direction:column}
+.card:hover{border-color:#777;background:#333}
+.card img,.ph{border-radius:6px}
+.card div:last-child{padding:0}
+.card h3{font:400 18px "Playfair Display",Amiri,Georgia,serif;text-transform:uppercase;margin-top:12px}
+.card small{color:#aaa;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0}
+.card .price{color:#fff;font-weight:400}
+.card button{width:100%;margin-top:auto;border-radius:30px}
+.card .price{margin-bottom:10px}
+#cart{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(330px,90vw);background:#212121;z-index:10;padding:20px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 40px #000}
+#cart[hidden]{display:none}
+#list{flex:1;overflow:auto}
+.ci{display:flex;gap:10px;margin-bottom:14px}
+.ci>img,.ci>.ph{width:66px;height:66px;font-size:24px;flex:none}
+.ci button,.close{background:none;color:#ccc;padding:2px 0;animation:none}
+.ci a{color:#b0935f;margin-inline-end:14px}
+#cart .main{background:#b0935f;color:#fff;border-radius:30px}
+#cart .alt{background:none;color:#fff;border:1px solid #777;border-radius:30px}
+@media(max-width:600px){nav{order:3;width:100%}#grid{grid-template-columns:repeat(2,1fr);gap:8px}.card{padding:8px}.card h3{font-size:14px}}
+#sky{opacity:.55}
+.card{background:linear-gradient(#262626,#202020);border-radius:10px}
+.card button{background:#e4e4e4;text-transform:uppercase;font-weight:400;animation:none}
+@media(hover:hover){.card button{visibility:hidden}.card:hover button,.card:focus-within button{visibility:visible}}
+@media(min-width:900px){body.open main{padding-inline-end:350px}#cart{top:76px}#grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+#intro{display:grid;place-content:center;justify-items:center;gap:14px;background:#0c0c0c;transition:opacity .9s,transform .9s}
+#intro b{font:400 clamp(40px,9vw,84px) "Playfair Display",Amiri,serif;animation:rise 1.2s both}
+#intro i{height:1px;width:220px;background:#b0935f;animation:line 1.4s .2s both}
+#intro.go{opacity:0;transform:scale(1.08);pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+@keyframes line{from{width:0}}
+.card{animation:rise .7s both}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}.card:nth-child(n+4){animation-delay:.3s}
+.qty{display:flex;gap:10px;align-items:center}
+.qty button{border:1px solid #555;border-radius:5px;width:26px;height:26px;padding:0}
+.thumbs{display:flex;gap:8px;overflow:auto;margin-top:8px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;cursor:pointer;flex:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="intro"><b></b><i></i></div>
+
+<header>
+  <h1 id="name"></h1>
+  <nav><button data-p="new"></button><button data-p="sell"></button><button data-p="rent"></button><button data-p="veh"></button><button data-p="elec"></button><button data-p="home"></button></nav>
+  <div class="ic"><button id="lang"></button>
+  <button id="find" aria-label="search"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></button>
+  <button id="adminBtn" aria-label="account"><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-8 15-8 16 0"/></svg></button>
+  <button id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l2-8H7M9 19v1M17 19v1"/></svg><span id="count"></span></button></div>
+</header>
+<main>
+  <div class="bar"><input id="q" hidden><span></span><button id="add"></button></div>
+  <div id="grid"></div>
+</main>
+<footer dir="ltr" style="text-align:center;padding:24px 14px;border-top:1px solid #333;color:#bbb">Website created by<br><b style="color:#b0935f">MOHAMMAD DEEB &amp; HASAN DEEB</b></footer>
+<aside id="cart" hidden>
+  <div class="row"><b id="cartTitle"></b><button class="close" id="cx">✕</button></div>
+  <div id="list"></div>
+  <div><div class="row" style="border:0"><span id="subT"></span><span id="sub"></span></div><div class="row" style="border:0"><span id="shipT"></span><span id="ship"></span></div></div>
+  <div class="row"><span id="totalT"></span><b id="total"></b></div>
+  <button class="main" id="checkout"></button><button class="alt" id="more"></button>
+</aside>
+<dialog id="dlg"><button id="x">✕</button><div id="box"></div></dialog>
+
+<script>
+/* ===== الإعدادات: عبّيهم من Firebase ليصير الموقع مشترك لكل الناس ===== */
+const DB_URL = "";    // مثال: https://xxxx-default-rtdb.firebaseio.com
+const API_KEY = "";   // Web API Key
+const LOCAL_PASS = "1234"; // للتجربة على جهازك فقط
+
+const T = {
+ar:{new:"الجديد",veh:"مركبات",elec:"إلكترونيات",home:"المنزل",sub:"المجموع الفرعي",ship:"التوصيل",agree:"بالاتفاق",view:"عرض السلة",cart:"سلتك",addc:"أضف للسلة",remove:"إزالة",total:"المجموع",checkout:"اتصل بأول بائع",more:"متابعة التصفح",sell:"بيع",rent:"تأجير",add:"+ أضف منتجك",search:"ابحث عن منتج أو مكان…",next:"التالي",other:"English",title:"اسم المنتج",price:"السعر بالدولار",place:"المكان / المخيم",street:"اسم الشارع",owner:"اسم صاحب المنتج",phone:"رقم التواصل",specs:"المواصفات",type:"نوع العرض",photo:"صور المنتج (حتى 5)",pub:"نشر المنتج",call:"اتصال",empty:"لا يوجد منتجات بعد. أضف أول منتج!",err:"تعذّرت العملية، حاول مجدداً",save:"حفظ",del:"حذف",edit:"تعديل",login:"دخول",pass:"كلمة السر",email:"الإيميل",site:"اسم الموقع",bg:"لون الخلفية",gold:"لون التوهج",panel:"لوحة التحكم",sure:"اضغط مرة ثانية للتأكيد",done:"تم الحفظ"},
+en:{new:"New in",veh:"Vehicles",elec:"Electronics",home:"Home",sub:"Subtotal",ship:"Delivery",agree:"By agreement",view:"View cart",cart:"Your cart",addc:"Add to cart",remove:"Remove",total:"Total",checkout:"Call first seller",more:"Keep browsing",sell:"For sale",rent:"For rent",add:"+ Add your item",search:"Search item or place…",next:"Next",other:"العربية",title:"Item name",price:"Price in USD",place:"Place / camp",street:"Street",owner:"Owner name",phone:"Phone",specs:"Details",type:"Listing type",photo:"Photos (up to 5)",pub:"Publish item",call:"Call",empty:"No items yet. Add the first one!",err:"That didn’t work, try again",save:"Save",del:"Delete",edit:"Edit",login:"Log in",pass:"Password",email:"Email",site:"Site name",bg:"Background",gold:"Glow color",panel:"Control panel",sure:"Press again to confirm",done:"Saved"}};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let lang="ar", page="new", token="", items=store.get("items")||{}, cfg={name:"سوقنا | Our Market",bg:"#111111",gold:"#ffd83d",...store.get("cfg")};
+const t = k => T[lang][k];
+let cart=store.get("cart2")||{};
+const money = v => "$"+(Number(v)||0).toLocaleString("en-US");
+const cartRow = id => {const i=items[id];return `<div class="ci">${pic(i)}<div><div>${esc(i.title)}</div><div>${money(i.price)}</div><a href="tel:${esc(i.phone)}">📞 ${esc(i.phone)}</a><div class="qty"><button data-r="${esc(id)}" data-n="-1">−</button>${cart[id]}<button data-r="${esc(id)}" data-n="1">+</button><button class="del" data-r="${esc(id)}" data-n="0">✕</button></div></div></div>`};
+function drawCart(){
+  const ids=Object.keys(cart).filter(id=>items[id]);
+  const n=ids.reduce((a,id)=>a+cart[id],0), sum=money(ids.reduce((a,id)=>a+(Number(items[id].price)||0)*cart[id],0));
+  $("#count").textContent=n; $("#cartTitle").textContent=`${t("cart")} (${n})`;
+  $("#list").innerHTML=ids.map(cartRow).join("");
+  $("#subT").textContent=t("sub"); $("#sub").textContent=sum; $("#shipT").textContent=t("ship"); $("#ship").textContent=t("agree");
+  $("#totalT").textContent=t("total"); $("#total").textContent=sum;
+  $("#checkout").textContent=t("checkout"); $("#more").textContent=t("view");
+}
+async function db(path, method="GET", body){
+  const r = await fetch(`${DB_URL}/${path}.json${token?"?auth="+token:""}`,{method,body:body&&JSON.stringify(body)});
+  if(!r.ok) throw Error(r.status);
+  return r.json();
+}
+async function load(){
+  if(!DB_URL) return render();
+  try{ items = await db("items")||{}; Object.assign(cfg, await db("cfg")||{}); render(); }
+  catch{ render(); }
+}
+async function saveItem(id, val){
+  if(DB_URL) await db("items/"+id, val?"PUT":"DELETE", val);
+  const copy={...items}; if(val) copy[id]=val; else delete copy[id];
+  if(!DB_URL) store.set("items",copy);
+  items=copy; render();
+}
+
+function render(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+  document.documentElement.style.setProperty("--bg",cfg.bg);
+  document.documentElement.style.setProperty("--gold",cfg.gold);
+  $("#name").textContent=cfg.name;
+  $("#lang").textContent=t("other"); 
+  $("#add").textContent=t("add"); $("#add").style.whiteSpace="nowrap"; $("#q").placeholder=t("search");
+  document.querySelectorAll("nav button").forEach(b=>{b.textContent=t(b.dataset.p);b.className=b.dataset.p==page?"on":""});
+  const q=$("#q").value.toLowerCase();
+  $("#grid").innerHTML=Object.entries(items).reverse()
+    .filter(([,i])=>(page=="new"||i.type==page||i.cat==page) && `${i.title} ${i.place} ${i.street}`.toLowerCase().includes(q))
+    .map(([id,i])=>`<div class="card" tabindex="0" data-id="${esc(id)}">${pic(i)}<div><h3>${esc(i.title)}</h3><small>${esc(i.specs)||"&nbsp;"}</small><div class="price">${money(i.price)}</div></div><button data-c="${esc(id)}">${t("addc")}</button></div>`).join("") || `<p>${t("empty")}</p>`;
+  drawCart();
+}
+const imgs = i => (i.imgs||[i.img]).filter(x=>x?.startsWith("data:image/"));
+const pic = i => imgs(i)[0] ? `<img src="${esc(imgs(i)[0])}" alt="">` : `<div class="ph">📦</div>`;
+
+function open_(html){ $("#box").innerHTML=html; if(!$("#dlg").open) $("#dlg").showModal(); }
+
+function details(id){
+  const i=items[id];
+  open_(`<div id="big">${pic(i)}</div><div class="thumbs">${imgs(i).length>1?imgs(i).map(u=>`<img src="${esc(u)}" alt="">`).join(""):""}</div><h2>${esc(i.title)}</h2><p class="price">${money(i.price)}</p><div class="specs">${esc(i.specs)}</div>
+  ${["place","street","owner","phone"].map(k=>`<div class="row"><b>${t(k)}</b><span dir="auto">${esc(i[k])}</span></div>`).join("")}
+  <p style="margin-top:14px"><a class="btn" href="tel:${esc(i.phone)}">📞 ${t("call")}</a></p>`);
+}
+
+document.addEventListener("click",e=>{if(e.target.matches(".thumbs img"))$("#big img").src=e.target.src});
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const im=new Image();
+    im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,600/Math.max(im.width,im.height));
+      c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};
+    im.onerror=rej; im.src=URL.createObjectURL(file);
+  });
+}
+
+function itemForm(id){
+  const i=items[id]||{type:page=="rent"?"rent":"sell"};
+  const f=(k,extra="required")=>`<input name="${k}" placeholder="${t(k)}" value="${esc(i[k])}" maxlength="80" ${extra}>`;
+  open_(`<form><select name="type">${["sell","rent"].map(v=>`<option value="${v}" ${v==i.type?"selected":""}>${t(v)}</option>`).join("")}</select>
+  <select name="cat">${["veh","elec","home"].map(v=>`<option value="${v}" ${v==i.cat?"selected":""}>${t(v)}</option>`).join("")}</select>
+  ${f("title")}${f("price",'type="number" min="0" step="any" required')}${f("place")}${f("street")}${f("owner")}${f("phone",'type="tel" required')}
+  <label>${t("photo")}<input type="file" name="file" accept="image/*" multiple></label>
+  <textarea name="specs" rows="5" maxlength="1500" placeholder="${t("specs")}">${esc(i.specs)}</textarea>
+  <button>${t(id?"save":"pub")}</button></form>`);
+  $("#box form").onsubmit=async e=>{
+    e.preventDefault(); const btn=e.submitter; btn.disabled=true;
+    try{
+      const d=Object.fromEntries(new FormData(e.target)); delete d.file;
+      const files=[...e.target.elements.file.files].slice(0,5);
+      d.imgs=files.length?await Promise.all(files.map(shrink)):imgs(i);
+      await saveItem(id||Date.now()+"-"+Math.random().toString(36).slice(2,7), d);
+      $("#dlg").close(); page=d.type; render();
+    }catch{ btn.disabled=false; btn.textContent=t("err"); }
+  };
+}
+
+function admin(){
+  if(!token){
+    open_(`<h2>${t("panel")}</h2><form>${DB_URL?`<input name="email" type="email" placeholder="${t("email")}" required>`:""}<input name="password" type="password" placeholder="${t("pass")}" required><button>${t("login")}</button></form>`);
+    $("#box form").onsubmit=async e=>{
+      e.preventDefault(); const d=Object.fromEntries(new FormData(e.target));
+      try{
+        if(DB_URL){
+          const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+API_KEY,{method:"POST",body:JSON.stringify({...d,returnSecureToken:true})});
+          if(!r.ok) throw 0; token=(await r.json()).idToken;
+        }else{ if(d.password!==LOCAL_PASS) throw 0; token="local"; }
+        admin();
+      }catch{ e.submitter.textContent=t("err"); }
+    };
+    return;
+  }
+  open_(`<h2>${t("panel")}</h2><div id="adm">
+  <label>${t("site")}<input id="cName" value="${esc(cfg.name)}"></label>
+  <label>${t("bg")}<input id="cBg" type="color" value="${esc(cfg.bg)}"></label>
+  <label>${t("gold")}<input id="cGold" type="color" value="${esc(cfg.gold)}"></label>
+  <button id="cSave">${t("save")}</button>
+  ${Object.entries(items).map(([id,i])=>`<div class="row"><span>${esc(i.title)}</span><span><button data-e="${esc(id)}">${t("edit")}</button> <button data-d="${esc(id)}">${t("del")}</button></span></div>`).join("")}</div>`);
+  $("#cSave").onclick=async e=>{
+    const n={name:$("#cName").value,bg:$("#cBg").value,gold:$("#cGold").value};
+    try{ if(DB_URL) await db("cfg","PUT",n); else store.set("cfg",n); cfg=n; render(); e.target.textContent=t("done"); }
+    catch{ e.target.textContent=t("err"); }
+  };
+}
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-c],[data-r],[data-p],[data-id],[data-e],[data-d]"); if(!b) return;
+  const d=b.dataset;
+  if(d.c||d.r){
+    const k=d.c||d.r;
+    cart[k]=d.c?(cart[k]||0)+1:d.n=="0"?0:cart[k]+Number(d.n);
+    if(!cart[k]) delete cart[k];
+    if(d.c)$("#cart").hidden=false;
+    store.set("cart2",cart); drawCart();
+    if(b.closest("#dlg")) viewCart();
+  }
+  else if(d.p){page=d.p;render();$("#grid").animate([{opacity:0,transform:"translateX(40px)"},{opacity:1,transform:"none"}],350)}
+  else if(d.id) details(d.id);
+  else if(d.e) itemForm(d.e);
+  else if(!d.sure){d.sure=1;b.textContent=t("sure")}
+  else try{await saveItem(d.d,null);admin()}catch{b.textContent=t("err")}
+});
+$("#grid").onkeydown=e=>{if(e.key=="Enter"&&e.target.matches(".card"))e.target.click()};
+$("#lang").onclick=()=>{lang=lang=="ar"?"en":"ar";render()};
+$("#add").onclick=()=>itemForm();
+$("#adminBtn").onclick=admin;
+$("#x").onclick=()=>$("#dlg").close();
+$("#q").oninput=render;
+$("#find").onclick=()=>{const q=$("#q");q.hidden=!q.hidden;q.value="";if(!q.hidden)q.focus();render()};
+$("#cartBtn").onclick=()=>$("#cart").hidden=!$("#cart").hidden;
+$("#more").onclick=()=>viewCart();
+$("#cx").onclick=()=>$("#cart").hidden=true;
+$("#checkout").onclick=()=>{const a=$("#list a");if(a)a.click()};
+
+/* ===== نجوم الخلفية ===== */
+const sky=$("#sky"), sx=sky.getContext("2d");
+let W=sky.width=innerWidth, H=sky.height=innerHeight;
+const stars=Array.from({length:180},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,p:Math.random()*7}));
+addEventListener("resize",()=>{W=sky.width=innerWidth;H=sky.height=innerHeight});
+(function twinkle(n){
+  sx.clearRect(0,0,W,H);
+  for(const s of stars){s.y=(s.y+s.r*.08)%H;sx.globalAlpha=.25+.75*Math.abs(Math.sin(n/900+s.p));sx.fillStyle="#fff";sx.beginPath();sx.arc(s.x%W,s.y,s.r,0,7);sx.fill()}
+  requestAnimationFrame(twinkle);
+})(0);
+
+const viewCart=()=>open_(`<h2>${t("cart")}</h2>`+Object.keys(cart).filter(id=>items[id]).map(cartRow).join(""));
+
+/* ===== دخلة الموقع ===== */
+$("#intro b").textContent=cfg.name.split("|")[0];
+setTimeout(()=>$("#intro").classList.add("go"),1500);
+setTimeout(()=>$("#intro").remove(),2500);
+
+/* ===== منتجات تجريبية (احذفها من لوحة التحكم) ===== */
+const art = shape => "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="b" cy=".35"><stop stop-color="#555"/><stop offset="1" stop-color="#151515"/></radialGradient><linearGradient id="g"><stop stop-color="#5d4a25"/><stop offset=".4" stop-color="#e6cd8e"/><stop offset="1" stop-color="#6b552b"/></linearGradient><linearGradient id="k"><stop stop-color="#050505"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#080808"/></linearGradient></defs><rect width="200" height="200" fill="url(#b)"/><rect y="150" width="200" height="50" fill="#0006"/><ellipse cx="100" cy="168" rx="62" ry="7" fill="#0009"/>${shape}</svg>`);
+const SHAPES={
+vase:'<path fill="url(#k)" d="M80 45h40l-6 8v14c25 12 34 30 31 50-3 27-17 45-20 50H75c-3-5-17-23-20-50-3-20 6-38 31-50V53z"/>',
+moto:'<g fill="none" stroke="url(#g)" stroke-width="9"><circle cx="50" cy="140" r="28"/><circle cx="152" cy="140" r="28"/><path d="M50 140l35-40h45l22 40M85 100l20 40h25l5-40-12-35h22"/></g><path fill="url(#k)" d="M62 88h45l22 12-8 18H88z"/>',
+cam:'<rect x="35" y="70" width="130" height="90" rx="12" fill="url(#k)"/><rect x="70" y="52" width="50" height="22" rx="5" fill="url(#k)"/><circle cx="105" cy="115" r="36" fill="#0b0b0b" stroke="url(#g)" stroke-width="6"/><circle cx="105" cy="115" r="18" fill="#223"/><circle cx="97" cy="106" r="5" fill="#fff8"/>',
+lamp:'<path stroke="#999" d="M100 0v60"/><circle cx="100" cy="105" r="48" fill="none" stroke="url(#g)" stroke-width="3"/><path fill="url(#g)" d="M62 105c0-55 76-55 76 0z"/><path fill="url(#k)" d="M68 110h64l-8 16H76z"/><rect x="88" y="128" width="24" height="12" fill="url(#g)"/>'};
+const DEMO={};
+[["moto","دراجة نارية",950,"sell","موديل 2019، بحالة ممتازة"],["cam","كاميرا تصوير",420,"sell","مع عدسة وشنطة"],["vase","مزهرية سيراميك",45,"sell","أسود مطفي، شغل يدوي"],["lamp","ثريا نحاسية",120,"sell","نحاس ومعدن غامق"],["cam","كاميرا للأعراس",25,"rent","الإيجار باليوم"],["moto","دراجة للإيجار",10,"rent","الإيجار باليوم"]]
+.forEach(([k,title,price,type,specs],n)=>DEMO["demo"+n]={k,cat:{moto:"veh",cam:"elec"}[k]||"home",title,price,type,specs,img:art(SHAPES[k]),place:"المخيم",street:"الشارع الرئيسي",owner:"منتج تجريبي",phone:"00000000"});
+if(!DB_URL && !store.get("seeded")){ items={...DEMO,...items}; try{store.set("items",items);store.set("seeded",1)}catch{} }
+for(const id in DEMO) if(items[id]) items[id].cat={moto:"veh",cam:"elec"}[DEMO[id].k]||"home";
+if(innerWidth>=900){ $("#cart").hidden=false; document.body.classList.add("open"); }
+new MutationObserver(()=>document.body.classList.toggle("open",!$("#cart").hidden)).observe($("#cart"),{attributes:true});
+
+render(); load();
+</script>
+</body>
+</html>
